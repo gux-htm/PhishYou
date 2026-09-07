@@ -497,4 +497,4 @@ Unauthorized use to deceive, intercept, access, or harm people or systems is pro
 
 ## **PhishYou: Making Organizations More Resilient Through Smarter, Authorized Simulations.**
 
-*Developed for the Alibaba Cloud AI Hackathon 2026 | BiSecT Security Research Team, Emerson University*
+*Developed for the Alibaba Cloud AI Hackathon 2026*
