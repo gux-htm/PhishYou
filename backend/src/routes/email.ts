@@ -25,9 +25,9 @@ emailRouter.post('/config', async (req, res) => {
   const smtp = (body.smtp ?? {}) as Record<string, unknown>;
   const imap = (body.imap ?? {}) as Record<string, unknown>;
   db.data!.email = {
-    host: String(smtp.host ?? current.host).trim(), port: Number(smtp.port ?? current.port) || 587, secure: Boolean(smtp.secure ?? current.secure), user: String(smtp.user ?? current.user).trim(), pass: String(smtp.pass ?? '').trim() || current.pass,
-    from: String(smtp.from ?? current.from).trim(), replyTo: String(smtp.replyTo ?? current.replyTo).trim(), imapHost: String(imap.host ?? current.imapHost).trim(), imapPort: Number(imap.port ?? current.imapPort) || 993,
-    imapSecure: Boolean(imap.secure ?? current.imapSecure), imapUser: String(imap.user ?? current.imapUser).trim(), imapPass: String(imap.pass ?? '').trim() || current.imapPass, imapMailbox: String(imap.mailbox ?? current.imapMailbox || 'INBOX').trim() || 'INBOX',
+    host: String(smtp.host ?? current.host).trim(), port: (Number(smtp.port ?? current.port) || 587), secure: Boolean(smtp.secure ?? current.secure), user: String(smtp.user ?? current.user).trim(), pass: (String(smtp.pass ?? '').trim() || current.pass),
+    from: String(smtp.from ?? current.from).trim(), replyTo: String(smtp.replyTo ?? current.replyTo).trim(), imapHost: String(imap.host ?? current.imapHost).trim(), imapPort: (Number(imap.port ?? current.imapPort) || 993),
+    imapSecure: Boolean(imap.secure ?? current.imapSecure), imapUser: String(imap.user ?? current.imapUser).trim(), imapPass: (String(imap.pass ?? '').trim() || current.imapPass), imapMailbox: (String(imap.mailbox ?? (current.imapMailbox || 'INBOX')).trim() || 'INBOX'),
   };
   await db.write();
   hydrateEnvironment();

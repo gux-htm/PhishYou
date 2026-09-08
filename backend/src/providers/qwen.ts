@@ -1,7 +1,7 @@
 import type { AIProvider, ChatMessage, ChatResponse } from './types.js';
 
 /** Hard cap on a single LLM request so a blocked/slow network can't hang a campaign launch. */
-const REQUEST_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS ?? '') || 30000;
+const REQUEST_TIMEOUT_MS = (Number(process.env.LLM_TIMEOUT_MS ?? '') || 30000);
 
 interface OpenAICompatibleChoice {
   message?: {

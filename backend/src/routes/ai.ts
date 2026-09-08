@@ -117,7 +117,7 @@ aiRouter.post('/config', async (req, res) => {
     model: (model ?? '').toString().trim(),
     endpoint: (endpoint ?? '').toString().trim(),
     // Only update the key if the user actually typed one; otherwise keep the stored key.
-    apiKey: (apiKey ?? '').toString().trim() || existing.apiKey,
+    apiKey: ((apiKey ?? '').toString().trim() || existing.apiKey),
   };
 
   db.data!.ai = next;

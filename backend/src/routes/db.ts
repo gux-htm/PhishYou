@@ -7,8 +7,8 @@ import { db } from '../store.js';
 interface NodeError extends Error { code?: string; }
 function isNodeError(error: unknown): error is NodeError { return error instanceof Error && 'code' in error; }
 function extractDbErrorMessage(error: unknown): string {
-  if (error instanceof AggregateError) return error.errors.map((item) => isNodeError(item) ? item.code ?? item.message : item instanceof Error ? item.message : '').filter(Boolean).join(', ') || 'Could not connect to database.';
-  if (isNodeError(error)) return error.code ? `Database error: ${error.code}` : error.message || 'Database connection failed.';
+  if (error instanceof AggregateError) return (error.errors.map((item) => isNodeError(item) ? (item.code ?? item.message) : item instanceof Error ? item.message : '').filter(Boolean).join(', ') || 'Could not connect to database.');
+  if (isNodeError(error)) return error.code ? `Database error: ${error.code}` : (error.message || 'Database connection failed.');
   return error instanceof Error ? error.message : 'Database connection failed.';
 }
 
@@ -50,7 +50,7 @@ dbRouter.post('/config', async (req, res) => {
   const current = getConfig();
   const next: DBConfig = {
     type: (body.type ?? current.type) as DBConfig['type'], host: String(body.host ?? current.host).trim(), port: typeof body.port === 'number' ? body.port : body.port ? Number(body.port) : current.port,
-    database: String(body.database ?? current.database).trim(), username: String(body.username ?? current.username).trim(), password: String(body.password ?? '').trim() || current.password, ssl: body.ssl === undefined ? current.ssl : Boolean(body.ssl),
+    database: String(body.database ?? current.database).trim(), username: String(body.username ?? current.username).trim(), password: (String(body.password ?? '').trim() || current.password), ssl: body.ssl === undefined ? current.ssl : Boolean(body.ssl),
   };
   db.data!.db = next;
   await db.write();
