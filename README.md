@@ -1,341 +1,128 @@
-# PhishYou: AI-Driven Social Engineering Simulation Platform
+<div align="center">
 
-![PhishYou Badge](https://img.shields.io/badge/Alibaba%20Cloud%20AI%20Hackathon-2026-blue)
-![Node.js](https://img.shields.io/badge/Node.js-20%2B-green)
-![License](https://img.shields.io/badge/License-MIT-green)
+<img src="https://img.shields.io/badge/BiSecT_SECURITY_RESEARCH-0B1220?style=for-the-badge" alt="BiSecT Security Research" />
 
-> **Hackathon MVP:** PhishYou turns a security-simulation brief into an AI-assisted email campaign. An organization provides campaign context, the connected LLM helps initiate and run the campaign, messages are sent to approved targets, and recipient interactions—including replies—can drive context-aware follow-up responses.
+# PhishYou
 
-**PhishYou** is an AI-driven social-engineering simulation platform for authorized security-awareness testing. Our vision is to move beyond static phishing templates toward controlled, context-aware simulations that help organizations understand how people interact with realistic social-engineering scenarios.
+### Realistic conversations. Stronger security awareness.
 
-The platform is designed around a simple principle: **your infrastructure, your data, your keys, and your rules.**
+AI-assisted social-engineering simulations for authorized security testing.
 
-> ⚠️ **Authorized use only.** PhishYou is intended for legitimate, consented security-awareness exercises involving approved organizations, systems, and target populations.
+<p>
+  <img src="https://img.shields.io/badge/Alibaba_Cloud_AI_Hackathon-2026-FF6A00?style=flat-square" alt="Alibaba Cloud AI Hackathon 2026" />
+  <img src="https://img.shields.io/badge/Stage-Hackathon_MVP-8B5CF6?style=flat-square" alt="Hackathon MVP" />
+  <img src="https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 20 or later" />
+  <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
+</p>
 
----
+<p>
+  <a href="#overview">Overview</a> &nbsp;·&nbsp;
+  <a href="#the-mvp">MVP</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#roadmap">Roadmap</a> &nbsp;·&nbsp;
+  <a href="#team">Team</a>
+</p>
 
-## 🎯 The Problem
+**Your infrastructure. Your data. Your keys. Your rules.**
 
-Human behavior remains one of the hardest parts of organizational security to test.
-
-Traditional awareness simulations often rely on fixed templates and predefined flows. They can measure whether someone clicked a link, but they struggle to simulate the dynamic nature of modern social engineering—where context changes, conversations continue, and an attacker adapts to what a person says.
-
-Organizations need a safer way to test these scenarios without losing control over:
-
-- Campaign context and authorization
-- AI and provider credentials
-- Target lists and data
-- Message delivery
-- Interaction monitoring
-- Auditability and follow-up
-
-## 💡 Our Vision
-
-**PhishYou aims to make security simulations adaptive rather than static.**
-
-An authorized campaign operator should be able to describe a scenario in natural language, provide the relevant organizational context, and allow an AI-assisted campaign engine to help translate that brief into a controlled simulation.
-
-The broader product vision includes:
-
-- Context-aware campaign orchestration
-- Multi-turn AI-assisted interactions
-- Behavioral and engagement analysis
-- Configurable campaign intensity
-- Multi-channel simulations
-- After-action reporting and training recommendations
-- Strong consent, audit, and organizational controls
-
-Not every item in this vision is part of the current hackathon MVP. The implementation status below makes that distinction explicit.
+</div>
 
 ---
 
-# 🚀 What We Have Built — Hackathon MVP
+> [!IMPORTANT]
+> **Built for authorized simulations.** Use PhishYou only for explicitly approved security-awareness exercises involving permitted organizations, systems, sender identities, and target populations.
 
-The current MVP focuses on the core AI-powered campaign loop:
+## Overview
 
-```text
-Campaign Context
-       ↓
-Connected LLM
-       ↓
-AI-Assisted Campaign Initiation
-       ↓
-Sophisticated Context-Aware Emails
-       ↓
-Approved Target List
-       ↓
-Interaction Monitoring
-       ↓
-Recipient Reply?
-   ↙              ↘
- No                Yes
- ↓                  ↓
-Record activity   LLM generates a
-                  context-aware reply
+Traditional phishing simulations often end at a click. Real social engineering evolves through context, conversation, and follow-up.
+
+**PhishYou brings that conversational dimension to controlled security-awareness testing.** An operator provides an approved campaign brief, a connected LLM helps generate email content, and recipient interactions—including replies—can inform context-aware follow-ups.
+
+The hackathon MVP demonstrates this core email workflow. Advanced analytics, additional channels, and enterprise governance remain on the roadmap.
+
+| Context-led campaigns | Conversations that continue | Organizational control |
+| :--- | :--- | :--- |
+| Turn an approved scenario into AI-assisted email content. | Use campaign and conversation context to generate follow-up replies. | Configure your providers, credentials, target population, and campaign rules. |
+
+## The MVP
+
+### One brief. A connected campaign loop.
+
+```mermaid
+flowchart LR
+    A[Approved campaign brief] --> B[Connected LLM]
+    B --> C[Generate and deliver email]
+    C --> D[Approved recipients]
+    D --> E[Monitor interactions]
+    E --> F{Recipient replies?}
+    F -->|No| G[Record activity]
+    F -->|Yes| H[Generate contextual follow-up]
+    H --> D
+
+    classDef context fill:#172554,stroke:#60A5FA,color:#EFF6FF
+    classDef ai fill:#2E1065,stroke:#A78BFA,color:#F5F3FF
+    classDef activity fill:#052E2B,stroke:#2DD4BF,color:#F0FDFA
+    class A,D context
+    class B,H ai
+    class C,E,F,G activity
 ```
 
-## 1. 🔌 LLM Integration
+### What works today
 
-PhishYou includes an option to connect an LLM to the platform.
+| Capability | Status | What it does |
+| :--- | :---: | :--- |
+| **LLM integration** | ✅ MVP | Connects a language model to the campaign workflow. |
+| **AI-assisted initiation** | ✅ MVP | Uses the operator’s campaign context to help initiate a simulation. |
+| **Context-aware emails** | ✅ MVP | Generates email content tailored to the approved brief. |
+| **Email delivery** | ✅ MVP | Delivers campaign messages through the email workflow. |
+| **Interaction monitoring** | ✅ MVP | Records recipient engagement with the campaign. |
+| **AI reply handling** | ✅ MVP | Generates contextual responses to recipient replies. |
+| **Multi-turn conversations** | 🧪 Foundation | Establishes the conversational loop through reply handling. |
 
-The LLM becomes part of the campaign workflow rather than being used only as a standalone text generator. Campaign context can be supplied to the AI when an authorized operator wants to initiate a campaign.
+**The key idea:** a simulation can continue after the first message, using the conversation’s context to inform the next response.
 
-That context can include the purpose and scenario of the simulation, enabling the campaign flow to be tailored to the operator's brief.
+## Architecture
 
-## 2. 💬 AI-Assisted Campaign Initiation
+The project follows an organization-controlled, self-hosted direction, with configurable AI and email services.
 
-Instead of requiring the operator to manually construct every message, the campaign can be initiated through an AI-assisted workflow.
+```mermaid
+flowchart TB
+    subgraph ORG[Organization-controlled deployment]
+        UI[Web dashboard] --> BRIEF[Campaign context and target selection]
+        BRIEF --> ENGINE[Campaign orchestration]
+        ENGINE <--> STORE[(SQLite persistence)]
+        ENGINE --> EMAIL[Email workflow]
+        EVENTS[Interaction monitoring] --> ENGINE
+    end
 
-The operator provides the relevant campaign context, and the connected LLM uses that context to help initiate the campaign and generate appropriate email content for the authorized simulation.
+    ENGINE <-->|Prompts and conversation context| LLM[Configured LLM provider]
+    EMAIL -->|Outbound email via SMTP| TARGETS[Approved recipients]
+    TARGETS -->|Inbound replies via IMAP| EVENTS
 
-## 3. ✉️ Context-Aware Email Generation and Delivery
-
-Once a campaign is initiated, the AI-generated content is used to create sophisticated, context-aware emails for the approved target population.
-
-The MVP focuses on email as the implemented campaign channel.
-
-## 4. 👁️ Target Interaction Monitoring
-
-PhishYou monitors how targets interact with the campaign after messages are delivered.
-
-This interaction layer is a critical part of the MVP because the campaign is not treated as a one-time send. Recipient activity becomes part of the campaign record and can inform the next stage of the interaction.
-
-## 5. 🔄 AI-Powered Reply Handling
-
-If a target replies to a campaign email, the LLM can generate a context-aware response based on the ongoing conversation and the campaign context.
-
-This creates the foundation for a more realistic multi-turn simulation:
-
-1. A campaign is initiated with context.
-2. AI-assisted content is generated and delivered.
-3. Target interactions are monitored.
-4. If a recipient replies, the conversation context is passed back into the AI workflow.
-5. The LLM generates an appropriate contextual response for the simulation.
-
-### Why this matters
-
-This is the core differentiator of the MVP. The system moves beyond a single static email and demonstrates the potential for an AI-assisted, conversational security-awareness simulation.
-
----
-
-# ✨ Feature Status
-
-| Capability | Status | Notes |
-|---|---|---|
-| LLM connection/integration | ✅ Implemented in MVP | Used in the campaign workflow |
-| AI-assisted campaign initiation | ✅ Implemented in MVP | Campaign context is provided to the LLM |
-| Context-aware email generation | ✅ Implemented in MVP | Core campaign capability |
-| Email delivery workflow | ✅ Implemented in MVP | Used for the current campaign flow |
-| Target interaction monitoring | ✅ Implemented in MVP | Monitors engagement with the campaign |
-| AI handling of recipient replies | ✅ Implemented in MVP | Supports context-aware conversational follow-up |
-| Multi-turn email conversations | 🧪 MVP foundation | Enabled through AI reply handling |
-| Multi-channel campaigns | 🔭 Planned | Vision includes WhatsApp, LinkedIn, Instagram, SMS, and voice |
-| Behavioral psychology engine | 🔭 Planned | Part of the broader product vision |
-| Persistence tiers | 🔭 Planned | Aggressive, Balanced, and Cautious are proposed configurations |
-| After-Action Reports | 🔭 Planned | Intended for post-campaign analysis |
-| Voice simulation / Qwen TTS | 🔭 Planned | Not represented as a current MVP capability |
-| Full enterprise compliance tooling | 🔭 Planned | Vision-stage architecture and controls |
-
-**Legend:** ✅ implemented in the current MVP · 🧪 partially established/foundation exists · 🔭 planned or future scope
-
----
-
-# 🏗️ MVP Architecture
-
-The current product concept follows a self-controlled architecture:
-
-```text
-┌──────────────────────────────────────────────────────┐
-│              Authorized Organization                 │
-│                                                      │
-│   Web UI / Dashboard                                 │
-│          │                                           │
-│          ▼                                           │
-│   Campaign Context + Target Selection                │
-│          │                                           │
-│          ▼                                           │
-│   Campaign Orchestration Layer                       │
-│          │                                           │
-│          ├───────────────┐                           │
-│          ▼               ▼                           │
-│     Connected LLM    Email Workflow                  │
-│          │               │                           │
-│          └───────┬───────┘                           │
-│                  ▼                                   │
-│          Authorized Targets                          │
-│                  │                                   │
-│                  ▼                                   │
-│         Interaction Monitoring                       │
-│                  │                                   │
-│          Reply / Response Event                      │
-│                  │                                   │
-│                  ▼                                   │
-│       Context-Aware AI Follow-up                     │
-└──────────────────────────────────────────────────────┘
+    classDef app fill:#172554,stroke:#60A5FA,color:#EFF6FF
+    classDef ai fill:#2E1065,stroke:#A78BFA,color:#F5F3FF
+    classDef data fill:#052E2B,stroke:#2DD4BF,color:#F0FDFA
+    class UI,BRIEF,ENGINE,EMAIL,EVENTS app
+    class LLM ai
+    class STORE,TARGETS data
 ```
 
-### Design Principle
+*Conceptual architecture. External AI and email providers may process requests and campaign information when their services are used.*
 
-The architecture is intended to keep the organization in control of the campaign environment, provider credentials, and operational rules. External AI or email providers may still process requests when their services are used.
+| Layer | Technology direction |
+| :--- | :--- |
+| **Frontend** | React + Vite |
+| **Backend** | Node.js + Express |
+| **Persistence** | SQLite |
+| **AI** | Configurable LLM integration; Alibaba Qwen is part of the project direction |
+| **Email** | SMTP delivery + IMAP reply monitoring |
+| **Deployment** | Organization-controlled / self-hosted |
 
----
+## Quick start
 
-# 📖 How the MVP Works
+### 1 · Install and launch
 
-## Step 1: Connect an LLM
-
-An authorized operator connects the LLM used by the campaign workflow and configures the required credentials.
-
-## Step 2: Provide Campaign Context
-
-The operator describes the approved simulation scenario.
-
-For example:
-
-```text
-Run an authorized security-awareness simulation for an approved department.
-
-Campaign theme: invoice-related social engineering.
-Audience: pre-approved targets only.
-Tone: realistic but within the organization's approved rules.
-```
-
-The campaign context gives the AI the information it needs to participate in campaign initiation and follow-up.
-
-## Step 3: Initiate the Campaign
-
-The LLM-assisted workflow uses the supplied context to help create and initiate the campaign.
-
-For the current MVP, the primary implementation is an **email-based simulation**.
-
-## Step 4: Deliver and Monitor
-
-Campaign messages are delivered to approved targets, and the platform monitors how recipients interact with the campaign.
-
-## Step 5: Handle Replies
-
-When a recipient replies, the relevant conversation and campaign context can be passed back into the LLM workflow.
-
-The AI can then generate a context-aware response, allowing the simulation to continue as a controlled multi-turn interaction.
-
----
-
-# 🌍 Product Roadmap
-
-The hackathon MVP proves the core loop. The broader PhishYou vision expands from there.
-
-## Phase 1 — Current MVP
-
-- [x] LLM integration
-- [x] AI-assisted campaign initiation
-- [x] Context-aware email generation
-- [x] Email campaign delivery
-- [x] Interaction monitoring
-- [x] AI-assisted handling of recipient replies
-
-## Phase 2 — Campaign Intelligence
-
-- [ ] Rich campaign analytics
-- [ ] Behavioral and engagement analysis
-- [ ] Configurable campaign intensity
-- [ ] Campaign templates and reusable scenarios
-- [ ] Expanded audit history
-- [ ] After-action reporting
-
-## Phase 3 — Multi-Channel Simulation
-
-- [ ] WhatsApp simulations
-- [ ] LinkedIn scenarios
-- [ ] Instagram direct-message scenarios
-- [ ] SMS / smishing scenarios
-- [ ] Voice simulations
-- [ ] Qwen TTS experimentation where appropriate
-
-## Phase 4 — Enterprise Controls
-
-- [ ] Organization-wide campaign governance
-- [ ] Configurable consent and approval workflows
-- [ ] Role-based access control
-- [ ] Data-retention controls
-- [ ] Policy gap analysis
-- [ ] Training recommendations
-
----
-
-# 🛡️ Ethical Framework
-
-PhishYou is designed for **authorized security-awareness testing**, not unauthorized access or deception.
-
-Every deployment should establish clear organizational controls around:
-
-### Consent and Approval
-
-- Campaigns should have explicit organizational authorization.
-- Target populations should be approved before campaign execution.
-- Sensitive roles should be handled according to organizational policy.
-- Campaign boundaries should be defined before launch.
-
-### Auditability
-
-Campaign operations should be traceable so an organization can understand:
-
-- Who initiated a campaign
-- Which targets were authorized
-- What scenario was approved
-- When messages and follow-ups occurred
-
-### Psychological Safety
-
-The purpose of a simulation is to improve resilience and awareness—not to shame or punish individuals.
-
-Campaign results should be used to identify training opportunities and systemic security gaps.
-
----
-
-# 🔐 Data and Privacy Direction
-
-The project's architecture emphasizes organizational control over sensitive campaign information.
-
-Depending on the deployment configuration, organizations should understand exactly where the following information is processed and stored:
-
-- Campaign metadata
-- Target information
-- Interaction events
-- AI prompts and conversation context
-- Provider credentials and API keys
-
-The project vision favors minimizing unnecessary data collection and keeping campaign data under organizational control wherever the deployment architecture allows.
-
----
-
-# 🧰 Technology Direction
-
-The repository describes the following technology direction:
-
-| Area | Technology / Direction |
-|---|---|
-| AI / LLM | Configurable LLM integration; Alibaba Qwen is part of the project direction |
-| Database | SQLite in the documented local architecture |
-| Backend | Node.js + Express API |
-| Frontend | React + Vite dashboard |
-| Delivery | Email in the current MVP |
-| Future channels | Messaging, social platforms, SMS, and voice |
-| Deployment | Organization-controlled / self-hosted direction |
-
-> Implementation details can evolve as the project develops. The **MVP Feature Status** section above is the source of truth for what is currently represented as achieved.
-
----
-
-# 🚀 Setup
-
-## Prerequisites
-
-- Node.js 20+
-- npm
-- Credentials for an LLM provider when enabling AI campaign orchestration
-- SMTP/IMAP credentials when connecting a real mailbox for outbound delivery and inbound reply monitoring
-
-## First-time setup
+**Requirements:** Node.js 20+, npm, and a shell that can run the supplied `.sh` scripts. Have LLM credentials ready when enabling AI orchestration, and SMTP/IMAP credentials when connecting an authorized mailbox.
 
 ```bash
 git clone https://github.com/gux-htm/PhishYou.git
@@ -344,157 +131,175 @@ cd PhishYou
 ./run.sh
 ```
 
-`setup.sh` installs backend and frontend dependencies, creates `backend/.env` when needed, initializes the SQLite schema, and runs production builds for both applications.
+| Service | Local address |
+| :--- | :--- |
+| Dashboard | [localhost:5173](http://localhost:5173) |
+| Backend health | [localhost:4000/health](http://localhost:4000/health) |
 
-`run.sh` starts the backend and frontend together. Stop both with `Ctrl+C`.
+`setup.sh` installs dependencies, creates `backend/.env` when needed, initializes SQLite, and builds both applications. `run.sh` starts the frontend and backend together. Stop them with `Ctrl+C`.
 
-Open `http://localhost:5173` after the servers start. The backend health endpoint is `http://localhost:4000/health`.
-
-## LLM setup
+### 2 · Connect your providers
 
 After registration and sign-in:
 
 1. Open **Tool Settings → LLM**.
 2. Enter the provider, model, endpoint, and API key.
 3. Test the connection and save it.
-4. Return to **Command** to create a campaign conversation.
+4. Open **Tool Settings → Email** to configure SMTP delivery and IMAP reply monitoring.
+5. Return to **Command** to create a campaign conversation.
 
-LLM credentials entered through the UI are persisted in the application's local configuration store. `backend/.env` can still provide host-level values for deployments that manage secrets outside the application.
+LLM credentials entered in the UI are saved in the application’s local configuration store. Deployments can also supply host-level values through `backend/.env`. For local development, the email connector can remain unconfigured until an authorized mailbox is ready.
 
-## Email connector
+### 3 · Describe an approved scenario
 
-Configure email from **Tool Settings → Email**. SMTP is used for outbound campaign messages and IMAP is used for inbound reply monitoring. For local development, leave the connector unconfigured until you are ready to connect an authorized mailbox.
+```text
+Purpose: Authorized security-awareness simulation.
+Theme: Invoice-related social engineering.
+Audience: Pre-approved department and recipients only.
+Tone: Realistic and within the organization's approved rules.
+```
 
-## Useful commands
+The AI-assisted workflow uses the brief to help initiate the email campaign. After delivery, PhishYou monitors interactions and can use incoming replies to generate context-aware follow-ups.
+
+<details>
+<summary><strong>Development commands</strong></summary>
 
 ```bash
-# Re-run database initialization
+# Initialize the database again
 npm --prefix backend run init-db
 
-# Build backend only
+# Build each application
 npm --prefix backend run build
-
-# Build frontend only
 npm --prefix frontend run build
 
-# Start backend only
+# Start each development server separately
 npm --prefix backend run dev
-
-# Start frontend only
 npm --prefix frontend run dev
 ```
 
-# 📁 Project Structure
+</details>
+
+<details>
+<summary><strong>Project structure</strong></summary>
 
 ```text
-backend/            Express API, SQLite persistence, campaign agent, LLM and email services
-frontend/           React + Vite application
-PHISHYOU_SPECS/     Product and architecture specifications
-setup.sh            First-time installation and initialization
-run.sh              Local full-stack runner
+PhishYou/
+├── backend/          Express API, SQLite, campaign agent, LLM and email services
+├── frontend/         React + Vite dashboard
+├── PHISHYOU_SPECS/   Product and architecture specifications
+├── setup.sh          Installation, initialization, and builds
+└── run.sh            Local full-stack runner
 ```
 
-The MVP is implemented as a full-stack application with separate frontend and backend applications, while the specifications document the broader product direction.
+The frontend and backend implement the MVP. The specifications describe the broader product direction.
+
+</details>
+
+<details>
+<summary><strong>Pre-demo validation checklist</strong></summary>
+
+Validate the current implementation with your configured services:
+
+- [ ] LLM configuration and connection
+- [ ] Campaign initiation from **Command**
+- [ ] Context-aware email generation
+- [ ] SMTP delivery through an authorized mailbox
+- [ ] IMAP inbound reply monitoring
+- [ ] Reply correlation and conversation continuity
+- [ ] AI-assisted follow-up handling
+- [ ] SQLite persistence and campaign event tracking
+- [ ] Frontend and backend production builds
+
+This checklist describes checks to perform; it is not a record of completed test results.
+
+</details>
+
+## Roadmap
+
+| Phase | Focus | Scope | Status |
+| :--- | :--- | :--- | :---: |
+| **01** | **Core campaign loop** | LLM connection, campaign initiation, email generation and delivery, monitoring, reply handling | ✅ MVP |
+| **02** | **Campaign intelligence** | Rich analytics, behavioral and engagement analysis, reusable scenarios, expanded audit history, after-action reporting | Planned |
+| **03** | **Additional channels** | WhatsApp, LinkedIn, Instagram, SMS, voice, and Qwen TTS experimentation | Planned |
+| **04** | **Enterprise controls** | Campaign governance, consent and approval workflows, role-based access, retention controls, policy gap analysis, training recommendations | Planned |
+
+Configurable campaign intensity—including proposed **Aggressive**, **Balanced**, and **Cautious** tiers—and a behavioral psychology engine are also part of the future vision.
+
+> [!NOTE]
+> Multi-channel delivery, voice simulation, advanced behavioral tooling, comprehensive reports, and full enterprise compliance tooling are **planned capabilities**, not completed MVP features.
+
+## Responsible use & data
+
+PhishYou’s purpose is to improve awareness and organizational resilience. Results should support training and reveal systemic gaps, rather than shame or punish individuals.
+
+| Principle | Deployment expectation |
+| :--- | :--- |
+| **Authorization** | Obtain explicit organizational approval and define campaign boundaries before launch. |
+| **Approved scope** | Use permitted systems, sender identities, provider accounts, and recipient populations. Handle sensitive roles according to policy. |
+| **Traceability** | Establish records of who initiated a campaign, what was approved, which targets were included, and when messages and follow-ups occurred. |
+| **Data control** | Understand where campaign metadata, target information, interaction events, prompts, conversations, and provider credentials are stored and processed. |
+| **Data minimization** | Limit unnecessary collection and retain organizational control wherever the deployment allows. |
+
+These are deployment expectations and design principles. Expanded governance and compliance tooling remain on the roadmap.
+
+Use the platform only for legitimate training, research, or security testing, in accordance with applicable laws and organizational policies. Unauthorized use to deceive, intercept, access, or harm people or systems is prohibited.
+
+## FAQ
+
+<details>
+<summary><strong>What does the MVP demonstrate?</strong></summary>
+
+An AI-assisted email campaign loop: connect an LLM, provide an approved brief, generate and deliver contextual emails, monitor interactions, and generate context-aware responses to recipient replies.
+
+</details>
+
+<details>
+<summary><strong>Does it support AI conversations?</strong></summary>
+
+The MVP establishes a conversational foundation for email. Incoming replies can be passed to the LLM with relevant campaign and conversation context to generate a follow-up.
+
+</details>
+
+<details>
+<summary><strong>Is this a complete multi-channel enterprise platform?</strong></summary>
+
+No. The current MVP focuses on email. Additional channels, advanced analytics, persistence tiers, voice simulations, comprehensive reports, and broader enterprise controls are future scope.
+
+</details>
+
+<details>
+<summary><strong>Does self-hosting keep all information local?</strong></summary>
+
+The project favors organization-controlled infrastructure, but external AI and email providers may process requests when configured. Data handling depends on the deployment and selected services.
+
+</details>
+
+## Team
+
+Developed by the **BiSecT Security Research Team** at **Emerson University**.
+
+| Team member | Role |
+| :--- | :--- |
+| **Gulraiz Khan** | Lead Architect & Product |
+| **Omais Faheem** | Core Development |
+| **Ateeq Ur Rehman** | Security & Testing |
+
+Built for the **Alibaba Cloud AI Hackathon 2026** under the **Bano Qabil initiative**.
+
+## Resources & license
+
+[GitHub repository](https://github.com/gux-htm/phishyou) · [Alibaba Qwen](https://www.alibabacloud.com/en/qwen) · [OWASP](https://owasp.org/) · [SANS Institute](https://www.sans.org/)
+
+Released under the **MIT License**. See [LICENSE](LICENSE) for details.
 
 ---
 
-# 🤝 Team & Attribution
+<div align="center">
 
-**PhishYou** is developed by the **BiSecT Security Research Team** at Emerson University:
+**PhishYou**
 
-- **Gulraiz Khan** — Lead Architect & Product
-- **Omais Faheem** — Core Development
-- **Ateeq Ur Rehman** — Security & Testing
+Smarter simulations. More resilient organizations.
 
-Developed for the **Alibaba Cloud AI Hackathon 2026** under the **Bano Qabil initiative**.
+<sub>BiSecT Security Research Team · Alibaba Cloud AI Hackathon 2026</sub>
 
----
-
-# 🧪 Testing & Validation
-
-Before a demo or deployment, validate the implemented campaign loop with the application's current services:
-
-- LLM connection and configuration
-- Campaign initiation from the Command workflow
-- Context-aware email generation
-- SMTP delivery through an authorized mailbox
-- IMAP inbound reply monitoring
-- Reply correlation and context continuity
-- AI-assisted follow-up handling
-- SQLite persistence and campaign event tracking
-- Frontend and backend production builds
-
-The setup scripts and npm commands above are the authoritative starting point for the current repository.
-
----
-
-# ❓ FAQ
-
-### What is PhishYou?
-
-PhishYou is an AI-driven platform for authorized social-engineering and security-awareness simulations. The current MVP focuses on AI-assisted email campaigns and context-aware reply handling.
-
-### What has the MVP actually achieved?
-
-The current MVP demonstrates LLM integration, AI-assisted campaign initiation, sophisticated context-aware email generation and delivery, interaction monitoring, and AI-generated contextual responses when recipients reply.
-
-### Is PhishYou already a complete multi-channel enterprise platform?
-
-No. Multi-channel delivery, advanced behavioral analytics, persistence tiers, voice simulation, comprehensive after-action reports, and broader enterprise controls are part of the product vision and roadmap rather than all being claimed as current MVP functionality.
-
-### Does PhishYou support AI conversations?
-
-The MVP establishes a conversational workflow for email replies: when a recipient responds, the relevant context can be used by the LLM to generate a context-aware follow-up.
-
-### Is it intended for real phishing?
-
-No. PhishYou should only be used for explicitly authorized security-awareness exercises involving systems, accounts, sender identities, and targets that the organization is permitted to test.
-
----
-
-# 📝 Hackathon Value Proposition
-
-**PhishYou demonstrates how LLMs can transform security-awareness simulations from static templates into controlled, context-aware interactions.**
-
-The MVP's central innovation is the AI-driven campaign loop:
-
-> **Describe the scenario → let AI help initiate the campaign → deliver context-aware emails → monitor interaction → respond intelligently when the conversation continues.**
-
-That creates a foundation for a future platform where organizations can run more realistic, measurable, and adaptable security-awareness exercises while maintaining clear authorization and governance.
-
----
-
-# 📄 License
-
-PhishYou is released under the **MIT License**. See `LICENSE` for details.
-
----
-
-# 🔗 Resources
-
-- **GitHub Repository:** https://github.com/gux-htm/phishyou
-- **Alibaba Qwen:** https://www.alibabacloud.com/en/qwen
-- **OWASP:** https://owasp.org/
-- **SANS Institute:** https://www.sans.org/
-
----
-
-# ⚠️ Disclaimer
-
-**PhishYou is a security-awareness and simulation tool.**
-
-Use it only:
-
-- With explicit organizational authorization
-- Against systems and targets you own or have permission to test
-- With approved sender identities and provider accounts
-- In compliance with applicable laws, regulations, and organizational policies
-- For legitimate training, research, or security-testing purposes
-
-Unauthorized use to deceive, intercept, access, or harm people or systems is prohibited.
-
----
-
-## **PhishYou: Making Organizations More Resilient Through Smarter, Authorized Simulations.**
-
-*Developed for the Alibaba Cloud AI Hackathon 2026*
+</div>
