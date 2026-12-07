@@ -1,6 +1,54 @@
-# Frontend Implementation Checklist
+# PhishYou Local Platform Verification
 
-## For AI Coding Agents & Development Teams
+## Current acceptance checklist
+This section tracks the approved offline, consent-based platform. The original frontend design checklist below is historical and includes excluded prototype concepts; its unchecked entries are not requirements for this release. Setup and demonstration commands are in `README_SUMMARY.md`. The approved plan remains unchanged.
+
+### Verified service behavior
+- [x] Isolated PostgreSQL migrations and test-database-only fixtures.
+- [x] Real cookie sessions, forced password changes, wrong-password handling, throttling, expiration/revocation, CSRF, role checks, cross-tenant denial, and last-admin protection.
+- [x] Versioned policies/scenarios, different-administrator approval, immutable published content, author/admin mutation boundaries, and campaign lifecycle enforcement.
+- [x] Consent, refusal/withdrawal, persistent bounded exercise sessions, unreached-answer hiding, idempotent actions, terminal-state rejection, and concurrent stop/action checks.
+- [x] Reproducible server rubric, language-equivalent scoring, legitimate-message false positives, missing policies, completed-only reporting, eligible paired comparisons, and negative improvement.
+- [x] Exports, participant erasure with pseudonymous audit references, terminal-time retention, blank provisioning, idempotent fictional seeding, and streamed request-body limits.
+- [x] Mocked provider contracts, malformed responses, missing usage/cost, quota reservations, timeouts, accounting, secret redaction, and blocked unmocked external AI requests.
+- [x] Final backend regression including spreadsheet control characters, pre-response transaction commits, commit-failure handling, changed-password relogin, and distinct test cookies.
+- [x] Explicit ready-demo provisioning restricted to existing fictional demo-alpha; preserved accounts/drafts, actorless synthetic-review labeling, create-once concurrency, reserved-label/prerequisite rejection, pending consent, no authorization/launch/results, and durable nonpersonal marker after erasure/retention.
+- [x] Separate draft-only audited authorization attestation/revocation preserves campaign authorship; tenant/role/CSRF/input checks and independent approval gates remain enforced.
+
+### Verified frontend behavior
+- [x] TypeScript check.
+- [x] Thirty-four React Testing Library/Vitest tests: API failures, cookie/CSRF behavior, role/password routing, stale authentication/resource responses, duplicate mutations, policy ownership/dirty state, campaign save guidance, fictional fixture labeling, and explicit authorization controls.
+- [x] Campaign save blockers are explained beside the button with policy/scenario/participant links; loading, errors/retry, approved message mix, unavailable selections, required fields, valid draft saving, and the 12-scenario maximum are covered.
+- [x] Real API wiring for staff/participant pages, no fabricated fallback successes, unavailable external integrations, and role-aware navigation (code inspection; browser acceptance below).
+- [x] Production frontend build and Docker runtime build.
+
+### Full local acceptance
+- [x] Run PostgreSQL test target under container Python 3.12: 65 passed.
+- [ ] Provision isolated browser fixtures, test-app, and Playwright runner.
+- [ ] Browser policy/scenario approval → campaign approval/start → consent → baseline → coaching → follow-up → genuine report/audit/usage.
+- [ ] Browser refresh preserves exercise ID/deadline/actions; answer keys remain hidden until debrief.
+- [ ] Browser cross-tenant denial and participant staff-route denial.
+- [ ] Browser mobile layout, keyboard interaction, API-outage error handling, and screenshots.
+- [x] Primary local runtime migrated/provisioned explicitly and healthy on loopback port 8000 without overwriting existing credentials/data; update preserved the existing two organizations and eight accounts.
+- [x] Created one primary ready-demo draft explicitly; repeat provisioning preserved every database row. Two organizations/eight accounts remain, with two pinned fixture scenarios, pending consent, unattested authorization, and no exercises.
+- [x] Narrow authenticated browser inspection confirmed the fictional fixture banner, draft/unattested status, pending consent, Not started assessments, and administrator authorization controls; API responses returned 200 with no console errors observed.
+- [ ] Demonstration screenshots and final tested setup guide. Ready-demo screenshot capture failed because the browser viewport was unavailable; full learning-cycle checks above remain pending.
+
+### Honest release boundaries
+- [x] Educational rubric: 50% classification + 50% required verification. Stop/expiry are not completed scores; timing is descriptive.
+- [x] Coaching acknowledgment is separate from demonstrated learning; paired changes show sample size and may be positive, zero, or negative.
+- [x] Shared baseline/follow-up classifications and draft Roman Urdu limit assessment independence and linguistic validity; no causal or employee-risk claim.
+- [x] No live delivery, credential harvesting, real payments, voice cloning, psychological profiling, autonomous persuasion, MFA/SSO, deployment, or certification claim.
+- [x] AI is optional/disabled by default. Known expense covers recorded AI calls only; missing usage/cost remains unknown.
+- [x] Per-organization serialization, 200-record selection limits, application-only audit integrity, explicit retention maintenance, and dependency advisories documented.
+- [ ] Independent security audit, load/backup/restore verification, scalable locking, dependency remediation, and production operations — future work, not local-release acceptance.
+
+Latest completed results: 65 PostgreSQL tests passed under container Python 3.12; 34 frontend tests, TypeScript checking, production frontend build, Docker runtime build, primary ready-demo provisioning/idempotency, narrow browser fixture inspection, and primary health verification passed. Full browser learning-cycle acceptance and screenshots remain pending. No production-readiness or conflict-free guarantee is implied. Never mark pending checks complete based on file creation alone.
+
+## Historical frontend design checklist
+The remaining material predates the approved local learning scope and is retained for reference only.
+
+### For AI Coding Agents & Development Teams
 
 This checklist ensures every page, component, and micro-interaction follows the new design system. Use this as a verification tool during implementation.
 

@@ -1,0 +1,45 @@
+name: Fictional Local Verification
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fictional-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-release-gates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # A fresh runner creates its own disposable secrets. No repository secrets,
+      # primary database, private backup or external provider is consumed.
+      - name: Install exact operator dependencies
+        run: python -m pip install -r backend/requirements-runtime.lock
+      - name: Run sequential Docker and browser release gates
+        run: python verify_local.py --no-cache
+      - name: Publish fictional screenshots only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fictional-browser-evidence
+          path: frontend/test-results/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+          include-hidden-files: false
+      # Cleanup exists only in this disposable CI runner; it is not a local
+      # recovery command and never removes a user's primary volume.
+      - name: Stop disposable CI services
+        if: always()
+        run: docker compose --env-file .local.env --profile test --profile detector-training --profile restore down

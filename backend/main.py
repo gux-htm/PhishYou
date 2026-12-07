@@ -1,155 +1,109 @@
-"""PhishYou — backend for the first real AI integration.
+"""Composition root for the consent-based local training API and same-origin SPA.
 
-Scope: prove the platform can reach a configured LLM provider — configure,
-test the connection with a real round-trip, and exchange chat messages.
-Nothing else lives here yet (campaign orchestration is out of scope).
-
-Endpoints (naming follows the repo-wide /api/v1 convention):
-  GET  /api/v1/ai/status          masked configuration + connection state
-  PUT  /api/v1/ai/config         save provider settings (key is write-only)
-  POST /api/v1/ai/test-connection REAL provider round-trip
-  POST /api/v1/ai/chat           real chat completion for {role, content}[]
-
-The browser never sees the API key: /status returns only a masked hint,
-/config accepts the key write-only, and provider errors are sanitized in
-backend/providers.py before they reach a response.
-
-Run (development):
-  cd backend
-  python -m venv .venv
-  .venv\\Scripts\\pip install -r requirements.txt          (Windows)
-  .venv\\Scripts\\python -m uvicorn main:app --reload --port 8000
-
-In production the app also serves ../frontend/dist (vite build output)
-so one origin hosts both the SPA and the API.
+Database migration and demo provisioning are explicit manage.py commands.
+Core learning, assessment, and reporting do not make external AI requests.
 """
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal, Optional
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from core.database import engine
+from core.http import BodyLimitMiddleware
+from core.monitoring import RequestLogMiddleware, readiness
+from core.security import ORIGINS
+from routers import auth, organizations, policies, scenarios, campaigns, learning, reports, audit, usage, ai, detector, email, tracking, landing
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-
-from config import ConfigError, ConfigStore
-from providers import ChatMessage, ProviderError, build_provider
 
 app = FastAPI(
     title="PhishYou API",
-    version="0.1.0",
-    description="AI integration slice — provider configuration, connection test and chat.",
+    version="0.2.0",
+    description="Consent-based offline security training, assessment and optional trainer AI.",
 )
 
 # Development convenience: the vite dev server proxies /api to this origin,
 # so CORS only matters when the SPA is served from elsewhere.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=sorted(ORIGINS),
+    allow_credentials=True,
+    allow_methods=['GET', 'POST', 'PUT', 'DELETE'],
+    allow_headers=['Content-Type', 'X-CSRF-Token'],
 )
 
-store = ConfigStore()
+app.add_middleware(BodyLimitMiddleware)
+
+for module in (auth, organizations, policies, scenarios, campaigns, learning, reports, audit, usage, ai, detector, email, tracking, landing):
+    app.include_router(module.router)
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 
 
 # ----------------------------------------------------------------------
-# Request models
+# Sanitized API errors
 # ----------------------------------------------------------------------
 
-class ConfigIn(BaseModel):
-    provider: Optional[str] = None
-    model: Optional[str] = None
-    api_key: Optional[str] = None
-    base_url: Optional[str] = None
+@app.exception_handler(HTTPException)
+async def http_error(request: Request, exc: HTTPException):
+    return JSONResponse({'error': exc.detail}, status_code=exc.status_code)
 
 
-class ChatMessageIn(BaseModel):
-    role: Literal["system", "user", "assistant"]
-    content: str = Field(min_length=1, max_length=8000)
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    errors = [{'field': '.'.join(str(x) for x in e['loc']), 'message': e['msg']} for e in exc.errors()]
+    return JSONResponse({'error': 'Check the submitted fields.', 'fields': errors}, status_code=422)
 
 
-class ChatIn(BaseModel):
-    messages: list[ChatMessageIn] = Field(min_length=1, max_length=60)
+@app.exception_handler(IntegrityError)
+async def integrity_error(request: Request, exc: IntegrityError):
+    return JSONResponse({'error': 'This operation conflicts with existing records.'}, status_code=409)
 
 
-# ----------------------------------------------------------------------
-# AI integration endpoints
-# ----------------------------------------------------------------------
-
-@app.get("/api/v1/ai/status")
-async def ai_status() -> dict:
-    """Browser-safe configuration + connection state (no credentials)."""
-    return store.status_payload()
+@app.exception_handler(SQLAlchemyError)
+async def database_error(request: Request, exc: SQLAlchemyError):
+    return JSONResponse({'error': 'Database unavailable. Check its readiness and migrations.'}, status_code=503)
 
 
-@app.put("/api/v1/ai/config")
-async def save_ai_config(payload: ConfigIn) -> dict:
-    """Persist provider settings server-side. The API key is write-only."""
-    try:
-        store.save(
-            provider=payload.provider,
-            model=payload.model,
-            api_key=payload.api_key,
-            base_url=payload.base_url,
-        )
-    except ConfigError as exc:
-        return JSONResponse({"success": False, "error": str(exc)}, status_code=400)
-    return {"success": True, "status": store.status_payload()}
+@app.middleware('http')
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['Referrer-Policy'] = 'same-origin'
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
-@app.post("/api/v1/ai/test-connection")
-async def test_ai_connection() -> dict:
-    """REAL round-trip to the provider — never a config-fields-only check."""
-    try:
-        provider = build_provider(store.effective())
-    except ProviderError as exc:
-        return {
-            "success": False,
-            "status": "not_configured",
-            "error": exc.message,
-            "errorKind": exc.kind,
-        }
-
-    try:
-        result = await provider.test_connection()
-    except ProviderError as exc:
-        store.record_result(False, exc.message)
-        return {
-            "success": False,
-            "status": "error",
-            "error": exc.message,
-            "errorKind": exc.kind,
-        }
-    store.record_result(True)
-    return {
-        "success": True,
-        "status": "connected",
-        "latencyMs": result["latency_ms"],
-        "model": result["model"],
-    }
+# Outer user middleware also covers rejected bodies and sanitized error responses.
+app.add_middleware(RequestLogMiddleware)
 
 
-@app.post("/api/v1/ai/chat")
-async def ai_chat(payload: ChatIn) -> dict:
-    """Real chat completion through the configured provider."""
-    try:
-        provider = build_provider(store.effective())
-    except ProviderError as exc:
-        return {"success": False, "error": exc.message, "errorKind": exc.kind}
+@app.get('/api/v1/live')
+def live():
+    return {'status': 'alive'}
 
-    messages = [ChatMessage(role=m.role, content=m.content) for m in payload.messages]
-    try:
-        reply = await provider.chat(messages)
-    except ProviderError as exc:
-        store.record_result(False, exc.message)
-        return {"success": False, "error": exc.message, "errorKind": exc.kind}
-    store.record_result(True)
-    return {"success": True, "message": {"role": "assistant", "content": reply}, "model": provider.model}
+
+@app.get('/api/v1/ping')
+def ping():
+    """Simple ping endpoint that doesn't check database."""
+    return {'message': 'pong', 'service': 'PhishYou'}
+
+
+@app.get('/api/v1/ready')
+def ready():
+    payload, status = readiness(engine)
+    return JSONResponse(payload, status_code=status)
+
+
+@app.get('/api/v1/health')
+def health():
+    payload, status = readiness(engine)
+    return JSONResponse({'status': 'ready'} if status == 200 else payload, status_code=status)
 
 
 # ----------------------------------------------------------------------

@@ -1,0 +1,80 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  PHISHYOU - CORRECT URLS GUIDE                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+✅ APP IS RUNNING!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The app is working correctly at http://localhost:8000
+
+To see the UI, open your browser and go to:
+
+  🌐 http://localhost:8000
+
+
+🎯 CORRECT PAGES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Page                      | URL
+--------------------------|--------------------------------------------------
+Dashboard                 | http://localhost:8000/dashboard
+Campaigns List            | http://localhost:8000/campaigns
+✅ Create Campaign         | http://localhost:8000/campaigns/new
+Learning Portal           | http://localhost:8000/learn
+Scenarios                 | http://localhost:8000/scenarios
+Policies                  | http://localhost:8000/policies
+Targets                   | http://localhost:8000/targets
+Users (Admin only)        | http://localhost:8000/users
+
+
+🔐 LOGIN CREDENTIALS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Email:    admin@example.invalid
+Password: demo123
+Organization: demo-alpha
+
+
+📋 HOW TO USE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open browser: http://localhost:8000
+2. Login with:
+   - Email: admin@example.invalid
+   - Password: demo123
+   - Organization: demo-alpha
+
+3. After login, you'll see the Dashboard
+
+4. To Create a Campaign:
+   - Click "Create Campaign" button, OR
+   - Go directly to: http://localhost:8000/campaigns/new
+
+5. Fill in the campaign form and save
+
+
+⚠️  IMPORTANT NOTES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• If you see "Page not found", make sure you're logged in first
+• The URL is `/campaigns/new`, NOT `/create-campaign`
+• After login, you'll be redirected to the dashboard
+• From dashboard, click "Create Campaign" or go to /campaigns/new
+
+
+💡 FYP DEMO FLOW:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Login: http://localhost:8000
+2. Go to Campaigns: http://localhost:8000/campaigns
+3. Click "Create Campaign" or go to: http://localhost:8000/campaigns/new
+4. Fill form and click "💾 Save Draft" ✅ (FIXED!)
+5. Click "Next Step ➡" ✅ (FIXED!)
+6. Review campaign summary
+7. Launch campaign
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                  OPEN: http://localhost:8000
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

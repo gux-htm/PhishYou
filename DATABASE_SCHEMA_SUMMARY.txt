@@ -1,0 +1,2 @@
+﻿=== PHISHYOU V2 DATABASE SCHEMA ===
+

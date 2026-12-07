@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in to your account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #323130;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 440px;
+            padding: 44px;
+        }
+        
+        .logo {
+            margin-bottom: 24px;
+        }
+        
+        .logo img {
+            width: 108px;
+            height: 24px;
+        }
+        
+        h1 {
+            font-weight: 600;
+            font-size: 24px;
+            line-height: 32px;
+            margin-bottom: 16px;
+        }
+        
+        .subtitle {
+            font-size: 15px;
+            line-height: 20px;
+            color: #323130;
+            margin-bottom: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 12px;
+            font-size: 15px;
+            line-height: 20px;
+            border: 1px solid #8a8886;
+            border-radius: 2px;
+            background: #fff;
+            transition: border-color 0.1s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #0078d4;
+            border-width: 2px;
+            padding: 7px 11px;
+        }
+        
+        input::placeholder {
+            color: #605e5c;
+        }
+        
+        .error {
+            color: #a4262c;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 24px 0;
+        }
+        
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        label {
+            font-size: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        button {
+            padding: 6px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.1s ease;
+        }
+        
+        .btn-primary {
+            background: #0067b8;
+            color: #fff;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background: #005a9e;
+        }
+        
+        .btn-primary:active {
+            background: #004578;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #000;
+            border: 1px solid #8a8886;
+        }
+        
+        .btn-secondary:hover {
+            background: #f3f2f1;
+        }
+        
+        .links {
+            margin-top: 16px;
+            font-size: 13px;
+        }
+        
+        .links a {
+            color: #0067b8;
+            text-decoration: none;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 11px;
+            color: #605e5c;
+        }
+        
+        .footer a {
+            color: #605e5c;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <svg width="108" height="24" viewBox="0 0 108 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44.84 7.39h-2.26l-4.42 11.32h2.13l1.02-2.72h4.74l1.02 2.72h2.17l-4.4-11.32zm-2.47 6.96l1.72-4.59 1.73 4.59h-3.45zm18.59-6.96h-7.33v11.32h2.02v-4.53h5.08v-1.73h-5.08v-3.33h5.31V7.39zm11.31 0h-7.32v11.32h2.02v-4.53h5.08v-1.73h-5.08v-3.33h5.3V7.39zm4.99 11.32V7.39h-2.02v11.32h2.02zm7.14-6.74c-.01-2.95-1.92-4.77-5.02-4.77-3.17 0-5.17 1.85-5.17 4.82v2.3c0 2.96 2 4.81 5.17 4.81 2.69 0 4.5-1.33 5-3.72h-2.08c-.36 1.47-1.42 2.08-2.92 2.08-1.93 0-3.09-1.17-3.09-3.17v-2.3c0-2.01 1.16-3.18 3.09-3.18 1.69 0 2.74.95 2.94 2.44h2.08v-.31zM101.74 7.39h-6.68v11.32h6.68v-1.73h-4.66v-3.33h4.42v-1.73h-4.42v-2.8h4.66V7.39z" fill="#5E5E5E"/>
+                <path d="M11.18 11.17h-10V1.17h10v10zm12.65 0h-10V1.17h10v10zm-12.65 12.66h-10v-10h10v10zm12.65 0h-10v-10h10v10z" fill="#F25022"/>
+                <path d="M23.83 11.17h-10V1.17h10v10z" fill="#7FBA00"/>
+                <path d="M11.18 23.83h-10v-10h10v10z" fill="#00A4EF"/>
+                <path d="M23.83 23.83h-10v-10h10v10z" fill="#FFB900"/>
+            </svg>
+        </div>
+        
+        <h1>Sign in</h1>
+        
+        <form id="loginForm" action="/simulate/submit" method="POST">
+            <input type="hidden" name="sessionId" value="{{session_id}}">
+            <input type="hidden" name="messageId" value="{{message_id}}">
+            <input type="hidden" name="assignmentId" value="{{assignment_id}}">
+            <input type="hidden" name="template" value="office365">
+            
+            <div class="form-group">
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="Email, phone, or Skype"
+                    required
+                >
+                <div class="error" id="emailError">Enter a valid email address</div>
+            </div>
+            
+            <div class="links">
+                <a href="javascript:void(0)">Can't access your account?</a>
+            </div>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Keep me signed in</label>
+            </div>
+            
+            <div class="button-container">
+                <button type="button" class="btn-secondary">Back</button>
+                <button type="submit" class="btn-primary">Next</button>
+            </div>
+        </form>
+        
+        <div class="links" style="margin-top: 24px;">
+            <a href="javascript:void(0)">Create an account</a>
+        </div>
+        
+        <div class="footer">
+            <a href="javascript:void(0)">Terms of use</a>
+            <a href="javascript:void(0)">Privacy & cookies</a>
+            <span>...</span>
+        </div>
+    </div>
+    
+    <script>
+        // Timing tracker
+        const pageLoadTime = Date.now();
+        const events = [];
+        const mouseMovements = [];
+        const formInteractions = [];
+        
+        // Track page visibility
+        let visibleTime = 0;
+        let lastVisibilityChange = Date.now();
+        
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                visibleTime += Date.now() - lastVisibilityChange;
+                events.push({
+                    type: 'visibility_change',
+                    visible: false,
+                    timestamp: Date.now()
+                });
+            } else {
+                lastVisibilityChange = Date.now();
+                events.push({
+                    type: 'visibility_change',
+                    visible: true,
+                    timestamp: Date.now()
+                });
+            }
+        });
+        
+        // Track mouse movements (sampled)
+        let lastMouseTrack = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastMouseTrack > 100) {
+                mouseMovements.push({
+                    x: e.clientX,
+                    y: e.clientY,
+                    timestamp: now
+                });
+                lastMouseTrack = now;
+            }
+        });
+        
+        // Track form field interactions
+        document.querySelectorAll('input').forEach(field => {
+            field.addEventListener('focus', (e) => {
+                formInteractions.push({
+                    type: 'field_focus',
+                    fieldName: e.target.name,
+                    fieldType: e.target.type,
+                    timestamp: Date.now(),
+                    timeFromLoad: Date.now() - pageLoadTime
+                });
+            });
+            
+            field.addEventListener('blur', (e) => {
+                formInteractions.push({
+                    type: 'field_blur',
+                    fieldName: e.target.name,
+                    fieldType: e.target.type,
+                    timestamp: Date.now(),
+                    timeFromLoad: Date.now() - pageLoadTime
+                });
+            });
+            
+            field.addEventListener('paste', (e) => {
+                formInteractions.push({
+                    type: 'field_paste',
+                    fieldName: e.target.name,
+                    timestamp: Date.now(),
+                    timeFromLoad: Date.now() - pageLoadTime
+                });
+            });
+        });
+        
+        // Calculate mouse metrics
+        function calculateMouseMetrics() {
+            if (mouseMovements.length < 2) return null;
+            
+            let totalDistance = 0;
+            let velocities = [];
+            
+            for (let i = 1; i < mouseMovements.length; i++) {
+                const prev = mouseMovements[i - 1];
+                const curr = mouseMovements[i];
+                
+                const distance = Math.sqrt(
+                    Math.pow(curr.x - prev.x, 2) + 
+                    Math.pow(curr.y - prev.y, 2)
+                );
+                
+                const timeDelta = (curr.timestamp - prev.timestamp) / 1000;
+                const velocity = timeDelta > 0 ? distance / timeDelta : 0;
+                
+                totalDistance += distance;
+                velocities.push(velocity);
+            }
+            
+            const avgVelocity = velocities.reduce((a, b) => a + b, 0) / velocities.length;
+            const mean = avgVelocity;
+            const variance = velocities.reduce((sum, v) => sum + Math.pow(v - mean, 2), 0) / velocities.length;
+            
+            return {
+                totalDistance,
+                avgVelocity,
+                velocityVariance: variance,
+                movementCount: mouseMovements.length
+            };
+        }
+        
+        // Calculate page visible time
+        function getVisibleTime() {
+            if (!document.hidden) {
+                return visibleTime + (Date.now() - lastVisibilityChange);
+            }
+            return visibleTime;
+        }
+        
+        // Send timing data
+        function sendTimingData() {
+            const payload = {
+                sessionId: '{{session_id}}',
+                messageId: '{{message_id}}',
+                pageLoadTime: pageLoadTime,
+                events: events,
+                formInteractions: formInteractions,
+                mouseMetrics: calculateMouseMetrics(),
+                pageVisibleTime: getVisibleTime(),
+                pageDwellTime: Date.now() - pageLoadTime,
+                userAgent: navigator.userAgent,
+                screenResolution: `${screen.width}x${screen.height}`
+            };
+            
+            navigator.sendBeacon('/api/v1/tracking/timing', JSON.stringify(payload));
+        }
+        
+        // Send timing data before form submit
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            sendTimingData();
+            
+            // Submit form after short delay
+            setTimeout(() => this.submit(), 100);
+        });
+        
+        // Send timing data on page unload
+        window.addEventListener('beforeunload', sendTimingData);
+        
+        // Periodic send (every 30 seconds)
+        setInterval(sendTimingData, 30000);
+    </script>
+</body>
+</html>

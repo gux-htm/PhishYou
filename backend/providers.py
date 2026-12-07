@@ -95,6 +95,11 @@ class AIProvider(ABC):
 
     id: str = "abstract"
     label: str = "Abstract provider"
+    last_usage: dict[str, Any] | None = None
+
+    def record_usage(self, body: dict[str, Any]) -> None:
+        usage = body.get('usage')
+        self.last_usage = usage if isinstance(usage, dict) else None
 
     @abstractmethod
     async def test_connection(self) -> dict[str, Any]:
@@ -157,6 +162,9 @@ class QwenProvider(AIProvider):
         except ValueError:
             body = {}
 
+        if not isinstance(body, dict):
+            raise ProviderError('The provider returned an invalid response.', 'provider')
+        self.record_usage(body)
         code = str(body.get("code", "") or "")
         detail = _redact(str(body.get("message", "") or ""), self.api_key)
 
@@ -177,15 +185,23 @@ class QwenProvider(AIProvider):
                 f"The AI provider returned an error (HTTP {resp.status_code}){suffix}", "provider"
             )
 
-        output = body.get("output") or {}
-        choices = output.get("choices") or []
+        output = body.get("output")
+        if not isinstance(output, dict):
+            raise ProviderError('The provider returned an invalid output object.', 'provider')
+        choices = output.get("choices")
         content = None
-        if choices and isinstance(choices[0], dict):
-            content = (choices[0].get("message") or {}).get("content")
+        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+            message = choices[0].get("message")
+            content = message.get("content") if isinstance(message, dict) else None
         if not content:
             content = output.get("text")  # legacy non-streaming shape
         if not content:
             raise ProviderError("The AI provider returned an empty response.", "provider")
+        if not isinstance(content, str):
+            raise ProviderError('The provider returned invalid message content.', 'provider')
+        content = _strip_reasoning(content)
+        if not content:
+            raise ProviderError('The provider returned no visible answer.', 'provider')
         return content
 
     # -- AIProvider -------------------------------------------------------
@@ -269,6 +285,7 @@ class OpenRouterProvider(AIProvider):
             body = {}
         if not isinstance(body, dict):
             body = {}
+        self.record_usage(body)
         if resp.status_code >= 400:
             raise self._error_for(resp.status_code, body)
         return body
@@ -325,6 +342,8 @@ class OpenRouterProvider(AIProvider):
             0.1,
             TEST_TIMEOUT_S,
         )
+        if not isinstance(body.get('choices'), list) or not body['choices']:
+            raise ProviderError('OpenRouter returned an invalid connection-test response.', 'provider')
         # A 2xx round-trip proves the key and model are live. Some reasoning
         # models spend the tiny test budget on hidden reasoning, so the
         # echoed model id — not the reply text — is the connectivity proof.
@@ -338,12 +357,12 @@ class OpenRouterProvider(AIProvider):
         if not conversation or conversation[0].role != "system":
             conversation.insert(0, ChatMessage(role="system", content=DEFAULT_SYSTEM_PROMPT))
         body = await self._post(conversation, CHAT_MAX_TOKENS, CHAT_TEMPERATURE, CHAT_TIMEOUT_S)
-        choices = body.get("choices") or []
-        choice = choices[0] if choices and isinstance(choices[0], dict) else {}
+        choices = body.get("choices")
+        choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
         message = choice.get("message")
         raw = message.get("content") if isinstance(message, dict) else None
         if isinstance(raw, list):  # multi-part content shape
-            raw = "".join(part.get("text", "") for part in raw if isinstance(part, dict))
+            raw = "".join(part['text'] for part in raw if isinstance(part, dict) and isinstance(part.get('text'), str))
         content = _strip_reasoning(raw if isinstance(raw, str) else "")
         if not content:
             if choice.get("finish_reason") == "length":

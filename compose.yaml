@@ -1,0 +1,128 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: phishyou
+      POSTGRES_USER: phishyou
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the local setup command first}
+    volumes:
+      - training-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U phishyou -d phishyou"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      target: runtime
+    environment:
+      DATABASE_URL: postgresql+psycopg://phishyou:${POSTGRES_PASSWORD}@db/phishyou
+      LOCAL_DEVELOPMENT: 'true'
+      AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY:?Run the local setup command first}
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  test-db:
+    image: postgres:17-alpine
+    profiles: [test]
+    environment:
+      POSTGRES_DB: phishyou_test
+      POSTGRES_USER: phishyou
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - '127.0.0.1:15432:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U phishyou -d phishyou_test']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  test:
+    build:
+      context: .
+      target: test
+    profiles: [test]
+    environment:
+      DATABASE_URL: postgresql+psycopg://phishyou:${POSTGRES_PASSWORD}@test-db/phishyou_test
+      LOCAL_DEVELOPMENT: 'true'
+      AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY}
+    depends_on:
+      test-db:
+        condition: service_healthy
+  test-app:
+    build:
+      context: .
+      target: runtime
+    profiles: [test]
+    environment:
+      DATABASE_URL: postgresql+psycopg://phishyou:${POSTGRES_PASSWORD}@test-db/phishyou_test
+      LOCAL_DEVELOPMENT: 'true'
+      ALLOWED_ORIGINS: http://localhost:18000,http://127.0.0.1:18000,http://localhost:8000
+      SESSION_COOKIE_NAME: phishyou_test_session
+      AI_ENCRYPTION_KEY: ${AI_ENCRYPTION_KEY}
+    ports:
+      - '127.0.0.1:18000:8000'
+    depends_on:
+      test-db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/ready')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  restore-db:
+    image: postgres:17-alpine
+    profiles: [restore]
+    network_mode: none
+    environment:
+      POSTGRES_DB: phishyou_restore_test
+      POSTGRES_USER: restore_operator
+      POSTGRES_PASSWORD: ${RESTORE_TEST_PASSWORD:-not-started-by-default}
+    command: [sh, -ec, 'test "$$POSTGRES_PASSWORD" != "not-started-by-default"; exec docker-entrypoint.sh postgres']
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U restore_operator -d phishyou_restore_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  detector-training:
+    build:
+      context: .
+      target: detector-training
+    profiles: [detector-training]
+    network_mode: none
+    working_dir: /app/backend
+    volumes:
+      - ./backend/detector:/app/backend/detector
+    environment:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    command: [python, -m, detector.train]
+  e2e:
+    build:
+      context: .
+      target: e2e
+    profiles: [test]
+    working_dir: /work
+    network_mode: service:test-app
+    shm_size: '256mb'
+    volumes:
+      - ./frontend:/work
+    environment:
+      E2E_BASE_URL: http://localhost:8000
+    command: [npm, run, 'test:e2e']
+    depends_on:
+      test-app:
+        condition: service_healthy
+volumes:
+  training-db:

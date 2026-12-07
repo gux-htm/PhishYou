@@ -1,0 +1,68 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║            ✅ PHISHYOU APP IS RUNNING! ✅                     ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🌐 APPLICATION ACCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Main App:      http://localhost:8000
+  API Docs:      http://localhost:8000/docs
+  Health Check:  http://localhost:8000/api/v1/health
+
+📊 SERVICES STATUS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✅ Database:    Running (phishyou-db-1)
+  ✅ Backend:     Running (phishyou-app-1) 
+  ✅ Port:        127.0.0.1:8000 → 8000
+
+🔗 API ENDPOINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Authentication:
+    /api/v1/auth/*
+
+  Organizations:
+    /api/v1/organizations/*
+
+  Campaigns:
+    /api/v1/campaigns/*
+
+  Policies & Scenarios:
+    /api/v1/policies/*
+    /api/v1/scenarios/*
+
+  Learning & Reports:
+    /api/v1/learning/*
+    /api/v1/reports/*
+
+  Audit & AI:
+    /api/v1/audit/*
+    /api/v1/ai/*
+    /api/v1/detector/*
+
+💡 HOW TO USE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open browser: http://localhost:8000
+2. View API docs: http://localhost:8000/docs
+3. Test health: http://localhost:8000/api/v1/health
+
+🛑 TO STOP APP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  docker compose --env-file .local.env down
+
+🔄 TO RESTART
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  docker compose --env-file .local.env restart app
+
+📋 VIEW LOGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  docker compose --env-file .local.env logs app -f
+
+✅ STATUS: RUNNING & HEALTHY

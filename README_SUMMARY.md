@@ -1,4 +1,123 @@
-# PhishYou: Complete Specification Suite Summary
+# PhishYou: Local Security-Awareness Training
+
+## Current local release
+PhishYou implements assess → simulate → explain → coach → reassess → measure using React, TypeScript, Tailwind, FastAPI, SQLAlchemy, Alembic, and PostgreSQL. Core training works without an AI key or outbound provider connection after initial dependency/image installation.
+
+This is an enterprise-oriented educational foundation, not production readiness, regulatory certification, psychological profiling, or an employee-risk instrument. The older specification inventory below is preserved as historical material, not the implemented feature list.
+
+### Implemented capabilities
+- Organization-scoped administrator/trainer/auditor/participant accounts, departments, account activation, temporary-password reset, and last-administrator protection.
+- Argon2 hashes, revocable opaque HttpOnly sessions, CSRF, eight-hour absolute and 30-minute idle expiry, login throttling, forced password changes, and scoped tenant relationships. Request transactions commit before response headers; stale frontend responses cannot clear a newer login.
+- Plain-text versioned policies and English/Roman Urdu scenarios; immutable approved versions and approval by a different administrator.
+- Authorized campaigns with pinned content/roster, explicit participant consent, permanent refusal/withdrawal, ten-minute persistent exercises, inert previews, trusted-directory verification, scripted replies, final classification, idempotent actions, and Stop.
+- Server scoring, saved evidence/debriefs, policy-linked deterministic coaching, separate acknowledgment, reassessment, real reports with denominators, print/CSV/JSON export, audit, retention, and data controls.
+- Optional tenant-specific OpenRouter/Qwen drafting with encrypted write-only keys, bounded requests/tokens, human review, usage logging, and reported/estimated/unknown AI expense. Disabled by default; setup/tests do not make paid provider calls.
+
+### Setup from the repository root (PowerShell)
+Docker Desktop must be running; host Node.js is unnecessary. The local setup preserves any existing `.local.env`. Never commit generated credentials or overwrite existing secrets.
+
+```powershell
+& .\backend\.venv\Scripts\python.exe .\backend\local_setup.py
+docker compose --env-file .local.env build app
+docker compose --env-file .local.env up -d db
+docker compose --env-file .local.env run --rm app python manage.py migrate
+docker compose --env-file .local.env run --rm app python manage.py seed-demo
+docker compose --env-file .local.env up -d app
+docker compose --env-file .local.env ps
+```
+
+Open `http://localhost:8000`. The app binds to loopback; primary PostgreSQL stays inside Compose. Migrations and seeding are explicit, never automatic on startup.
+
+Seed provisions `demo-alpha` and `demo-beta`, each with `admin@example.invalid`, `trainer@example.invalid`, `auditor@example.invalid`, and `participant@example.invalid`. Newly generated temporary passwords are printed locally and require changes at first login. Save them privately. Rerunning seed preserves data and does not recover passwords; an existing administrator can reset accounts in Users. No successful learner outcomes are seeded.
+
+Provision a blank, non-demo organization with one administrator and no scenarios:
+
+```powershell
+docker compose --env-file .local.env run --rm app python manage.py create-org --organization local-team --name "Local Team" --admin-email admin@example.invalid
+```
+
+A second administrator is needed to approve administrator-authored work. The seeded demonstration instead uses trainer-authored policies, scenarios, and campaigns.
+
+### Demonstration workflow
+1. Trainer reviews/submits the fictional policy; admin in a separate browser profile reviews its source and approves it.
+2. Trainer links that policy to all six seeded scenario drafts, reviews both languages and assessment forms, saves/submits them; admin reviews and approves them.
+3. Trainer creates a future-due campaign using all six scenarios, Demo Participant, and documented authorization. Admin approves and starts it.
+4. Participant reads the safety notice, consents, completes baseline, reviews evidence/coaching, acknowledges lessons, and completes follow-up.
+5. Staff inspect the genuine saved report, audit, participant export, and AI usage. A second organization must not access the first organization's IDs, roster, exports, or settings.
+
+### Ready fictional demo (optional, explicit)
+For a shorter FYP walkthrough in an already provisioned `demo-alpha`:
+
+```powershell
+docker compose --env-file .local.env exec -T app python manage.py ready-demo --organization demo-alpha
+```
+
+This creates one `Fictional demo — Independent verification` draft, a visibly labeled synthetic pre-approved policy, two linked suspicious/legitimate bilingual scenarios, and one pending-consent assignment using existing accounts. It does not authorize, approve, or launch the campaign, invent administrator reviews, create learning results, or change passwords and existing drafts. It requires the existing organization to be marked fictional and have active trainer, administrator, and participant accounts. Other organizations are rejected. Nothing is seeded at startup.
+
+Open Campaigns and select the fictional demo. If you hold documented permission for its roster, use the separate **Record authorization** checkbox/action, then Submit for review → Approve campaign → Start campaign. Authorization-only recording preserves the trainer's logical authorship, allowing the existing administrator to review independently. Editing campaign content instead makes the editor its author; administrator-authored campaigns still require another administrator. Participant consent and exercises remain separate real actions. Synthetic pre-approval is a demo fixture, not actual policy review or linguistic validation.
+
+Provisioning is create-once. Repeating the command never refreshes dates or repairs edited, ended, or erased data. A minimal actorless, nonpersonal fixture marker is retained indefinitely in this fictional organization to prevent restoring erased assignments after normal audit retention. Current primary fixture: `/campaigns/09b9639c-db58-4f26-928d-44fadd291354`; it remains unlaunched and authorization is not yet attested.
+
+### Why Save draft may be disabled
+The form lists unmet requirements directly beside Save draft and links to policies, scenarios, and participants. It requires a name, future due date, 2–12 approved scenarios including both suspicious and legitimate messages, and at least one active participant. Loading or failed resource requests block saving and show retry guidance. Draft scenarios are not automatically approved; checking participant and authorization boxes does not replace scenario approval.
+
+Authorization may remain unattested while saving a draft, but must be documented before submission for review. Saving does not launch training. A different administrator must approve the campaign before launch. No passwords, approved content, or saved campaign data are changed by the guidance links or local selection cleanup.
+
+### Rubric, safeguards, and limitations
+- `training-v1`: 50% correct classification plus 50% required independent verification, averaged over completed items. Only completed assessments enter performance rates; Stop/expiry/withdrawal/cancellation receive debriefs without completed scores. Timing is descriptive, never a penalty.
+- Paired results require completed baseline/follow-up with matching objectives/rubric. Show sample size and absolute percentage-point change, including zero/negative changes. Lesson acknowledgment is not evidence of improvement.
+- Both forms share scenario/action IDs and classifications with changed wording. Baseline debrief teaches these classifications; comparisons are descriptive, not independent validated assessments or causal evidence.
+- Seeded Roman Urdu is draft until trainer review and has no independent linguistic validation.
+- Authenticated work serializes per organization for local correctness. Load testing, scalable locking, backups/restore verification, independent security testing, and production hardening remain future work.
+- Lists use bounded pagination; some selection controls currently show at most 200 records. Intended for local cohorts.
+- Audit is application append-only, not externally tamper-proof. Erasure removes personal exercise data, revokes access, and pseudonymizes retained audit references. Active assignments must be stopped first.
+- No MFA/SSO, external delivery, credential harvesting, real payments, voice cloning, psychological profiling, autonomous persuasion, or public deployment is included.
+- AI cost covers recorded provider requests only, not total operating expense. Unknown cost is not zero; estimates use saved administrator-entered price snapshots.
+
+Default retention: 180 days after campaign termination for training data; 365 days for minimal audit metadata, except the nonpersonal ready-demo provisioning marker described above. Configure in Organization. Deadline reconciliation runs on reads/actions and explicit maintenance, not an automatic scheduler:
+
+```powershell
+docker compose --env-file .local.env run --rm app python manage.py maintain --organization demo-alpha
+```
+
+### Isolated verification
+Tests refuse databases other than `phishyou_test`. The test database uses disposable tmpfs on loopback port 15432. Run API and browser tests sequentially; they share this test database. Never provision browser fixtures in the primary database.
+
+```powershell
+docker compose --env-file .local.env --profile test up -d test-db
+docker compose --env-file .local.env --profile test run --rm test
+```
+
+Host alternative after starting test-db: `& .\backend\.venv\Scripts\python.exe -m pytest backend/tests -q`; fixtures read the test password internally without printing it.
+
+```powershell
+docker run --rm --mount "type=bind,source=${PWD}\frontend,target=/app" -w /app node:24-alpine npm ci
+docker run --rm --mount "type=bind,source=${PWD}\frontend,target=/app" -w /app node:24-alpine npm run typecheck
+docker run --rm --mount "type=bind,source=${PWD}\frontend,target=/app" -w /app node:24-alpine npm test -- --maxWorkers=1 --no-file-parallelism
+docker run --rm --mount "type=bind,source=${PWD}\frontend,target=/app" -w /app node:24-alpine npm run build
+```
+
+```powershell
+docker compose --env-file .local.env --profile test build test-app e2e
+docker compose --env-file .local.env --profile test run --rm test-app python manage.py migrate
+docker compose --env-file .local.env --profile test run --rm test-app python tests/e2e_setup.py
+docker compose --env-file .local.env --profile test up -d test-app
+docker compose --env-file .local.env --profile test run --rm e2e
+```
+
+Browser fixture app: `http://localhost:18000`. Test-only passwords are separate from primary credentials. The test app uses `phishyou_test_session`; the main app retains `phishyou_session`. Cookies are shared across ports on one hostname, so keep these cookie names distinct. Playwright shares test-app's network namespace to use a trusted loopback browser origin. Reports/screenshots are saved under ignored `frontend/playwright-report/` and `frontend/test-results/`.
+
+### Verification status
+- Confirmed: 65 PostgreSQL tests under container Python 3.12, 34 frontend tests, TypeScript checking, production frontend build, Docker runtime build, and primary readiness at `http://localhost:8000` passed.
+- Covered regressions include delayed session commits, commit failures without login cookies, changed-password/logout/relogin, stale authentication responses, test-cookie separation, campaign save guidance, ready-demo shape/preservation/rejection/concurrency/retention, and draft-only audited authorization with unchanged authorship and normal approval/tenant/CSRF gates.
+- Explicit primary ready-demo creation passed; repeated provisioning preserved every database row. Primary state remains two organizations/eight accounts, with one unlaunched fixture, two pinned scenarios, pending consent, and no exercises. Browser inspection confirmed the fixture banner, draft/unattested status, and authorization controls with successful API responses; screenshot capture failed because the viewport was unavailable. This does not complete browser learning-cycle acceptance.
+- Full browser learning-cycle acceptance and demonstration screenshots remain pending; the local platform is not being claimed complete or production-ready.
+- Remaining dependency advisories were reported in the retained Vite/Vitest/React Router stack. Vitest 5 needs a newer Vite peer; no incompatible forced upgrade was applied. Dependency remediation is required before deployment.
+
+## Historical specification archive
+Everything below is the original specification inventory. Historical checkmarks, certification language, attack-vector concepts, and production-readiness statements do not describe this local release.
+
+### Original suite summary
 
 ---
 

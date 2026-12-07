@@ -5,8 +5,8 @@
  * Checklist: IMPLEMENTATION_CHECKLIST.md — Empty states (centered icon,
  * heading, description, CTA).
  */
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Compass, LayoutDashboard, Shield } from 'lucide-react';
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Compass, LayoutDashboard, Shield } from "lucide-react";
 
 export default function NotFound() {
   const navigate = useNavigate();
@@ -17,16 +17,22 @@ export default function NotFound() {
       {/* Wordmark */}
       <div className="flex items-center gap-2 mb-10">
         <Shield className="w-5 h-5 text-[#2FD9C7]" aria-hidden="true" />
-        <span className="text-lg font-black tracking-tight text-white">PhishYou</span>
+        <span className="text-lg font-black tracking-tight text-white">
+          PhishYou
+        </span>
       </div>
 
       <Compass className="w-12 h-12 text-slate-600 mb-4" aria-hidden="true" />
 
       <p className="text-6xl font-black tracking-tight text-white">404</p>
-      <h1 className="text-lg font-semibold text-slate-400 mt-3">Page not found</h1>
+      <h1 className="text-lg font-semibold text-slate-400 mt-3">
+        Page not found
+      </h1>
       <p className="text-sm text-slate-500 mt-2 max-w-md">
-        The page <span className="font-mono text-slate-400">{location.pathname}</span> doesn't exist or may have
-        been moved. If you followed a link from a campaign report, it may have expired.
+        The page{" "}
+        <span className="font-mono text-slate-400">{location.pathname}</span>{" "}
+        doesn't exist or may have been moved. If you followed a link from a
+        campaign report, it may have expired.
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3 mt-8">

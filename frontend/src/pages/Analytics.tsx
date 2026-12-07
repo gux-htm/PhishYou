@@ -1,1 +1,1 @@
-// Hello World
+export { default } from "./Reports";

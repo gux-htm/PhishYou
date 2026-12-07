@@ -29,3 +29,13 @@ body {
 *::-webkit-scrollbar-track {
   background: transparent;
 }
+
+@media print {
+  html { color-scheme: light; }
+  body, main, section, header, div { background: white !important; color: #111827 !important; }
+  p, span, h1, h2, h3, th, td { color: #111827 !important; }
+  aside, nav, button { display: none !important; }
+  section { break-inside: avoid; border-color: #cbd5e1 !important; }
+  main { padding: 0 !important; margin: 0 !important; }
+  details > * { display: block !important; }
+}

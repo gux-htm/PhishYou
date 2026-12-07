@@ -33,6 +33,59 @@ PROVIDER_LABELS = {
     "qwen": "Alibaba Cloud Qwen (DashScope)",
 }
 DEFAULT_PROVIDER = "openrouter"
+
+
+def secret_cipher():
+    """The encryption key is supplied at runtime, never stored with ciphertext."""
+    from cryptography.fernet import Fernet
+    key = os.getenv('AI_ENCRYPTION_KEY')
+    if not key:
+        raise ConfigError('AI_ENCRYPTION_KEY is required before saving or using provider keys.')
+    try:
+        return Fernet(key.encode())
+    except ValueError as exc:
+        raise ConfigError('AI_ENCRYPTION_KEY is invalid.') from exc
+
+
+class TenantConfig:
+    """HTTP configuration is tenant-scoped. Legacy ConfigStore is CLI-import only."""
+    def __init__(self, db, organization_id):
+        from sqlalchemy import select
+        from models import AISettings
+        self.row = db.scalar(select(AISettings).where(AISettings.organization_id == organization_id))
+        if self.row is None:
+            self.row = AISettings(organization_id=organization_id)
+            db.add(self.row)
+            db.flush()
+
+    def public(self):
+        fields = ('enabled', 'provider', 'model', 'daily_limit', 'input_price', 'output_price', 'price_version')
+        return {**{k: getattr(self.row, k) for k in fields}, 'api_key_set': bool(self.row.encrypted_key)}
+
+    def save(self, payload):
+        data = payload.model_dump()
+        key = data.pop('api_key')
+        if (data['input_price'], data['output_price']) != (self.row.input_price, self.row.output_price):
+            self.row.price_version += 1
+        if data['provider'] != self.row.provider:
+            self.row.encrypted_key = None
+        if key:
+            self.row.encrypted_key = secret_cipher().encrypt(key.encode()).decode()
+        for field, value in data.items():
+            setattr(self.row, field, value)
+        if self.row.enabled and (not self.row.encrypted_key or not self.row.model):
+            raise ConfigError('Choose a model and save a key before enabling AI.')
+
+    def effective(self):
+        if not self.row.enabled:
+            raise ConfigError('AI is disabled. The complete learning workflow remains available offline.')
+        from cryptography.fernet import InvalidToken
+        try:
+            key = secret_cipher().decrypt((self.row.encrypted_key or '').encode()).decode()
+        except InvalidToken as exc:
+            raise ConfigError('The saved key cannot be decrypted with this server key.') from exc
+        return {'provider': self.row.provider, 'model': self.row.model, 'api_key': key,
+                'base_url': 'https://openrouter.ai/api/v1' if self.row.provider == 'openrouter' else 'https://dashscope.aliyuncs.com/api/v1'}
 # Per-provider fallbacks used when LLM_MODEL / LLM_BASE_URL are not set.
 PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
     "openrouter": {
